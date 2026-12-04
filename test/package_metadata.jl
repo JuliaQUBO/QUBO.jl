@@ -42,10 +42,10 @@ function test_package_metadata()
             docs_spec = Pkg.Types.semver_spec(docs_compat["ToQUBO"])
             @test root_spec == docs_spec
             for spec in (root_spec, docs_spec)
-                for version in (v"0.4.0", v"0.4.1", v"0.5.0", v"0.5.2", v"0.6.0", v"0.6.1", v"0.7.1", v"0.7.2", v"0.7.99")
+                for version in (v"0.4.0", v"0.4.1", v"0.5.0", v"0.5.2", v"0.6.0", v"0.6.1", v"0.7.1", v"0.7.2", v"0.7.99", v"0.8.0", v"0.8.3", v"0.9.0", v"0.9.99")
                     @test version in spec
                 end
-                for version in (v"0.3.9", v"0.7.0", v"0.8.0")
+                for version in (v"0.3.9", v"0.7.0", v"0.10.0")
                     @test !(version in spec)
                 end
             end
