@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.5 (2026-12-04)
+
+- Support registered `ToQUBO` `0.8` and `0.9` releases alongside `0.4`, `0.5`,
+  `0.6`, and `0.7.1` across `Project.toml`, `docs/Project.toml`, and package
+  metadata tests (#109).
+- Document verified `v0.6.4` Zenodo archive metadata and automated Zenodo
+  release verification (#66, #104).
+
+The registry-only ecosystem canary resolves `ToQUBO` `0.9` only after this
+patch reaches General (and requires a compatible `QUBODecomposition` patch
+release for `QUBOPreprocessing` `0.2`).
+
 ## 0.6.4 (2026-10-25)
 
 - Add the JuMP-native `QUBO.Karp21` constrained problem library covering all 21
