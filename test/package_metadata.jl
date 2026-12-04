@@ -79,8 +79,8 @@ function test_package_metadata()
             workflow = read_norm(".github", "workflows", "zenodo.yml")
 
             concept_doi = "10.5281/zenodo.7909165"
-            version_doi = "10.5281/zenodo.23649024"
-            archived_version = "0.6.4"
+            version_doi = "10.5281/zenodo.24843603"
+            archived_version = "0.6.5"
             article_doi = "10.1080/10556788.2026.2702926"
 
             @test occursin("The QUBO Julia module is licensed under the MPL version 2.0:", license_text)
@@ -135,15 +135,15 @@ function test_package_metadata()
             @test occursin(r"(?m)^\s*-\s*TagBot\s*$", workflow)
             @test occursin("scripts/verify_zenodo_release.jl", workflow)
 
-            rec(; concept = "7909165", version = "v0.6.4", doi = version_doi) = Dict{String,Any}(
+            rec(; concept = "7909165", version = "v0.6.5", doi = version_doi) = Dict{String,Any}(
                 "conceptrecid" => concept,
                 "doi" => doi,
                 "metadata" => Dict{String,Any}("version" => version),
             )
-            @test ZenodoReleaseVerification.check_record(rec(), "v0.6.4").ok
-            @test !ZenodoReleaseVerification.check_record(rec(; version = "v0.2.0"), "v0.6.4").ok
-            @test !ZenodoReleaseVerification.check_record(rec(; concept = "9999999"), "v0.6.4").ok
-            @test !ZenodoReleaseVerification.check_record(rec(; doi = concept_doi), "v0.6.4").ok
+            @test ZenodoReleaseVerification.check_record(rec(), "v0.6.5").ok
+            @test !ZenodoReleaseVerification.check_record(rec(; version = "v0.2.0"), "v0.6.5").ok
+            @test !ZenodoReleaseVerification.check_record(rec(; concept = "9999999"), "v0.6.5").ok
+            @test !ZenodoReleaseVerification.check_record(rec(; doi = concept_doi), "v0.6.5").ok
         end
     end
 
